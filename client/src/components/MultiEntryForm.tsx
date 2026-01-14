@@ -98,12 +98,12 @@ export const MultiEntryForm = <T extends MultiEntryField>({
   };
 
   return (
-    <div className="space-y-4">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+    <div className="space-y-3 sm:space-y-4">
+      {/* Header - Responsive */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-0">
+        <h3 className="text-base sm:text-lg font-semibold text-gray-900">{title}</h3>
         {entries.length > 0 && (
-          <span className="text-sm text-gray-500">
+          <span className="text-xs sm:text-sm text-gray-500">
             {entries.length} {entries.length === 1 ? 'entry' : 'entries'}
           </span>
         )}
@@ -124,14 +124,14 @@ export const MultiEntryForm = <T extends MultiEntryField>({
               >
                 <button
                   onClick={() => setExpandedId(expandedId === entry.id ? null : entry.id)}
-                  className="w-full px-4 py-3 bg-gray-50 hover:bg-gray-100 transition-colors flex items-center justify-between group"
+                  className="w-full px-3 sm:px-4 py-2 sm:py-3 bg-gray-50 hover:bg-gray-100 transition-colors flex items-center justify-between group"
                 >
-                  <span className="text-left text-sm font-medium text-gray-900">
+                  <span className="text-left text-xs sm:text-sm font-medium text-gray-900 truncate">
                     {displayFormat ? displayFormat(entry) : JSON.stringify(entry)}
                   </span>
                   <FiChevronDown
-                    size={18}
-                    className={`text-gray-600 transition-transform ${
+                    size={16}
+                    className={`text-gray-600 transition-transform flex-shrink-0 ml-2 ${
                       expandedId === entry.id ? 'rotate-180' : ''
                     }`}
                   />
@@ -144,14 +144,14 @@ export const MultiEntryForm = <T extends MultiEntryField>({
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      className="border-t border-gray-200 px-4 py-3 bg-white space-y-3"
+                      className="border-t border-gray-200 px-3 sm:px-4 py-2 sm:py-3 bg-white space-y-2 sm:space-y-3"
                     >
-                      {/* Entry Details */}
-                      <div className="grid grid-cols-2 gap-3 text-sm">
+                      {/* Entry Details - Responsive Grid */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 text-sm">
                         {fields.map((field) => (
                           <div key={field.name}>
                             <p className="text-xs font-medium text-gray-600">{field.label}</p>
-                            <p className="text-gray-900 break-words">
+                            <p className="text-xs sm:text-sm text-gray-900 break-words">
                               {entry[field.name] || '—'}
                             </p>
                           </div>
@@ -159,20 +159,20 @@ export const MultiEntryForm = <T extends MultiEntryField>({
                       </div>
 
                       {/* Actions */}
-                      <div className="flex gap-2 pt-3 border-t border-gray-200">
+                      <div className="flex flex-col sm:flex-row gap-2 pt-2 sm:pt-3 border-t border-gray-200">
                         <button
                           onClick={() => handleEdit(entry)}
-                          className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded transition-colors text-sm font-medium"
+                          className="flex-1 flex items-center justify-center gap-1 sm:gap-2 px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded transition-colors text-xs sm:text-sm font-medium"
                         >
-                          <FiEdit2 size={16} />
-                          Edit
+                          <FiEdit2 size={14} />
+                          <span>Edit</span>
                         </button>
                         <button
                           onClick={() => handleDelete(entry.id)}
-                          className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-red-50 hover:bg-red-100 text-red-700 rounded transition-colors text-sm font-medium"
+                          className="flex-1 flex items-center justify-center gap-1 sm:gap-2 px-3 py-2 bg-red-50 hover:bg-red-100 text-red-700 rounded transition-colors text-xs sm:text-sm font-medium"
                         >
-                          <FiTrash2 size={16} />
-                          Delete
+                          <FiTrash2 size={14} />
+                          <span>Delete</span>
                         </button>
                       </div>
                     </motion.div>
@@ -188,10 +188,10 @@ export const MultiEntryForm = <T extends MultiEntryField>({
       {(!maxEntries || entries.length < maxEntries) && (
         <button
           onClick={() => setShowForm(!showForm)}
-          className="w-full flex items-center justify-center gap-2 px-4 py-2 border-2 border-dashed border-blue-300 hover:border-blue-500 text-blue-600 hover:text-blue-700 rounded-lg transition-colors font-medium"
+          className="w-full flex items-center justify-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 border-2 border-dashed border-blue-300 hover:border-blue-500 text-blue-600 hover:text-blue-700 rounded-lg transition-colors font-medium text-sm"
         >
-          <FiPlus size={20} />
-          Add {title}
+          <FiPlus size={18} />
+          <span>Add {title}</span>
         </button>
       )}
 
@@ -202,16 +202,16 @@ export const MultiEntryForm = <T extends MultiEntryField>({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="border border-blue-200 rounded-lg p-4 space-y-4 bg-blue-50"
+            className="border border-blue-200 rounded-lg p-3 sm:p-4 space-y-3 sm:space-y-4 bg-blue-50"
           >
-            <h4 className="font-medium text-gray-900">
+            <h4 className="font-medium text-sm sm:text-base text-gray-900">
               {editingId ? 'Edit' : 'Add New'} {title}
             </h4>
 
             {/* Form Fields */}
             {fields.map((field) => (
               <div key={field.name}>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5 sm:mb-2">
                   {field.label}
                   {field.required && <span className="text-red-500">*</span>}
                 </label>
@@ -222,13 +222,13 @@ export const MultiEntryForm = <T extends MultiEntryField>({
                     onChange={(e) => handleInputChange(field.name, e.target.value)}
                     placeholder={field.placeholder}
                     rows={3}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
                   />
                 ) : field.type === 'select' ? (
                   <select
                     value={formData[field.name] || ''}
                     onChange={(e) => handleInputChange(field.name, e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
                   >
                     <option value="">Select {field.label}</option>
                     {field.options?.map((opt) => (
@@ -243,23 +243,23 @@ export const MultiEntryForm = <T extends MultiEntryField>({
                     value={formData[field.name] || ''}
                     onChange={(e) => handleInputChange(field.name, e.target.value)}
                     placeholder={field.placeholder}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
                   />
                 )}
               </div>
             ))}
 
             {/* Action Buttons */}
-            <div className="flex gap-2 pt-2">
+            <div className="flex flex-col sm:flex-row gap-2 pt-2 sm:pt-3">
               <button
                 onClick={handleSubmit}
-                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 sm:py-2.5 rounded-lg font-medium transition-colors text-sm"
               >
                 {editingId ? 'Update' : 'Add'}
               </button>
               <button
                 onClick={resetForm}
-                className="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-900 px-4 py-2 rounded-lg font-medium transition-colors"
+                className="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-900 px-4 py-2 sm:py-2.5 rounded-lg font-medium transition-colors text-sm"
               >
                 Cancel
               </button>
@@ -270,8 +270,8 @@ export const MultiEntryForm = <T extends MultiEntryField>({
 
       {/* Empty State */}
       {entries.length === 0 && !showForm && (
-        <div className="text-center p-4 bg-gray-50 rounded-lg text-gray-500">
-          <p className="text-sm">
+        <div className="text-center p-3 sm:p-4 bg-gray-50 rounded-lg text-gray-500">
+          <p className="text-xs sm:text-sm">
             {allowOptional ? 'Optional' : 'Required'} - Add at least one {title.toLowerCase()}
           </p>
         </div>
