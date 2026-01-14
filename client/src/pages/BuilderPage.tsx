@@ -653,64 +653,74 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onBack }) => {
         onStepClick={(idx) => setCurrentStepIdx(idx)}
       />
 
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Form Section */}
-          <motion.div
-            key={currentStep.id}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 20 }}
-            className="bg-white rounded-lg shadow-lg p-8"
-          >
-            <h2 className="text-2xl font-bold mb-6 text-gray-900">
-              {currentStep.title}
-            </h2>
+      {/* Main Content Area */}
+      <div className="w-full px-3 sm:px-4 md:px-6 py-4 sm:py-6 md:py-8 lg:py-12">
+        <div className="max-w-7xl mx-auto">
+          {/* Responsive Grid Layout */}
+          <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+            {/* Form Section - Takes full width on mobile/tablet, 2 cols on desktop */}
+            <motion.div
+              key={currentStep.id}
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 20 }}
+              className="xl:col-span-2 bg-white rounded-lg shadow-lg p-4 sm:p-6 md:p-8"
+            >
+              {/* Responsive Title */}
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4 sm:mb-6 text-gray-900">
+                {currentStep.title}
+              </h2>
 
-            {renderStepContent()}
+              {/* Content with responsive spacing */}
+              <div className="space-y-4 sm:space-y-6">
+                {renderStepContent()}
+              </div>
 
-            {/* Navigation Buttons */}
-            <div className="flex gap-4 mt-8">
-              <motion.button
-                onClick={handleBack}
-                className="flex-1 flex items-center justify-center gap-2 bg-gray-200 hover:bg-gray-300 text-gray-900 font-semibold py-3 rounded-lg transition-all"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                <FiArrowLeft /> Back
-              </motion.button>
-
-              {currentStepIdx < STEPS.length - 1 && (
+              {/* Navigation Buttons - Responsive Stack */}
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-gray-200">
                 <motion.button
-                  onClick={handleNext}
-                  className="flex-1 flex items-center justify-center gap-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 rounded-lg transition-all"
+                  onClick={handleBack}
+                  className="flex-1 flex items-center justify-center gap-2 bg-gray-200 hover:bg-gray-300 text-gray-900 font-semibold py-2.5 sm:py-3 px-4 rounded-lg transition-all text-sm sm:text-base"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  Next <FiArrowRight />
+                  <FiArrowLeft className="flex-shrink-0" />
+                  <span className="hidden sm:inline">Back</span>
                 </motion.button>
-              )}
-            </div>
-          </motion.div>
 
-          {/* Preview Section */}
-          {currentStepIdx !== STEPS.length - 1 && (
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="hidden lg:block bg-white rounded-lg shadow-lg p-8 sticky top-20 max-h-[calc(100vh-120px)] overflow-y-auto"
-            >
-              <h3 className="text-lg font-bold mb-4 text-gray-900">
-                Resume Preview
-              </h3>
-              <div className="border border-gray-200 rounded-lg overflow-hidden">
-                <TemplateRenderer
-                  resume={resume}
-                  templateId={resume.templateId}
-                />
+                {currentStepIdx < STEPS.length - 1 && (
+                  <motion.button
+                    onClick={handleNext}
+                    className="flex-1 flex items-center justify-center gap-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2.5 sm:py-3 px-4 rounded-lg transition-all text-sm sm:text-base"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    <span className="hidden sm:inline">Next</span>
+                    <FiArrowRight className="flex-shrink-0" />
+                  </motion.button>
+                )}
               </div>
             </motion.div>
-          )}
+
+            {/* Preview Section - Hidden on mobile, sticky on tablet+, rightmost on desktop */}
+            {currentStepIdx !== STEPS.length - 1 && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="hidden md:block xl:col-span-1 bg-white rounded-lg shadow-lg p-4 sm:p-6 sticky md:top-24 lg:top-28 h-fit"
+              >
+                <h3 className="text-base sm:text-lg font-bold mb-3 sm:mb-4 text-gray-900">
+                  Resume Preview
+                </h3>
+                <div className="border border-gray-200 rounded-lg overflow-hidden max-h-96">
+                  <TemplateRenderer
+                    resume={resume}
+                    templateId={resume.templateId}
+                  />
+                </div>
+              </motion.div>
+            )}
+          </div>
         </div>
       </div>
     </div>

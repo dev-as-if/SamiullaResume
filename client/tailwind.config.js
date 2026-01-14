@@ -10,6 +10,12 @@ module.exports = {
         secondary: '#8b5cf6',
         accent: '#ec4899',
       },
+      spacing: {
+        'safe-left': 'max(1rem, env(safe-area-inset-left))',
+        'safe-right': 'max(1rem, env(safe-area-inset-right))',
+        'safe-top': 'max(1rem, env(safe-area-inset-top))',
+        'safe-bottom': 'max(1rem, env(safe-area-inset-bottom))',
+      },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',
         'slide-up': 'slideUp 0.5s ease-out',
@@ -27,6 +33,14 @@ module.exports = {
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+      },
+      maxHeight: {
+        'screen-no-header': 'calc(100vh - 120px)',
+        'screen-sm-no-header': 'calc(100vh - 150px)',
+        'screen-md-no-header': 'calc(100vh - 180px)',
+      },
+      height: {
+        'screen-safe': 'calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom))',
       },
     },
   },

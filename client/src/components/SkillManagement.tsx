@@ -22,12 +22,12 @@ const SkillTag: React.FC<SkillTagProps> = ({ skill, category, onRemove }) => {
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.8 }}
-      className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border ${categoryColors[category]}`}
+      className={`inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1 rounded-full border text-xs sm:text-sm ${categoryColors[category]}`}
     >
-      <span className="text-sm font-medium">{skill}</span>
+      <span className="font-medium truncate">{skill}</span>
       <button
         onClick={() => onRemove(category, skill)}
-        className="hover:opacity-70 transition-opacity"
+        className="hover:opacity-70 transition-opacity flex-shrink-0"
         title="Remove skill"
       >
         <FiX size={14} />
@@ -108,68 +108,69 @@ export const SkillManagement: React.FC<SkillManagementProps> = ({
   const totalSkills = technical.length + soft.length + industrySpecific.length;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3 sm:space-y-4">
       {/* Summary */}
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
-        <p className="text-sm text-blue-900">
+      <div className="bg-blue-50 border border-blue-200 rounded-lg p-2 sm:p-3">
+        <p className="text-xs sm:text-sm text-blue-900">
           📊 {totalSkills} skill{totalSkills !== 1 ? 's' : ''} added
         </p>
       </div>
 
-      {/* Category Tabs */}
-      <div className="flex gap-2 border-b border-gray-200">
+      {/* Category Tabs - Responsive */}
+      <div className="flex gap-1 sm:gap-2 border-b border-gray-200 overflow-x-auto">
         {(Object.entries(categoryLabels) as Array<[typeof selectedCategory, string]>).map(
           ([cat, label]) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`pb-2 px-3 font-medium text-sm transition-all ${
+              className={`pb-2 px-2 sm:px-3 font-medium text-xs sm:text-sm transition-all whitespace-nowrap ${
                 selectedCategory === cat
                   ? 'text-blue-600 border-b-2 border-blue-600'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
-              {categoryIcons[cat]} {label}
+              <span className="hidden sm:inline">{categoryIcons[cat]} {label}</span>
+              <span className="sm:hidden">{categoryIcons[cat]}</span>
             </button>
           )
         )}
       </div>
 
-      {/* Input Section */}
-      <div className="flex gap-2">
+      {/* Input Section - Responsive */}
+      <div className="flex flex-col sm:flex-row gap-2">
         <input
           type="text"
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
           onKeyPress={handleKeyPress}
           placeholder={`Add a ${categoryLabels[selectedCategory].toLowerCase()}...`}
-          className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="flex-1 px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
         />
         <button
           onClick={handleAddSkill}
-          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center gap-2"
+          className="bg-blue-600 hover:bg-blue-700 text-white px-3 sm:px-4 py-2 rounded-lg font-medium transition-colors flex items-center justify-center gap-1 sm:gap-2 flex-shrink-0 text-sm"
         >
-          <FiPlus size={18} />
-          Add
+          <FiPlus size={16} />
+          <span className="hidden sm:inline">Add</span>
         </button>
       </div>
 
       {/* Suggestions for first time */}
       {totalSkills === 0 && (
-        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
-          <p className="text-sm text-yellow-900">
+        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-2 sm:p-3">
+          <p className="text-xs sm:text-sm text-yellow-900">
             💡 Tip: Add skills that match your job title and industry for better ATS compatibility
           </p>
         </div>
       )}
 
-      {/* Skills Display */}
-      <div className="space-y-3">
+      {/* Skills Display - Responsive Wrapping */}
+      <div className="space-y-2 sm:space-y-3">
         <AnimatePresence mode="popLayout">
           {skills[selectedCategory].length > 0 ? (
             <motion.div
               layout
-              className="flex flex-wrap gap-2 p-3 bg-gray-50 rounded-lg"
+              className="flex flex-wrap gap-2 p-2 sm:p-3 bg-gray-50 rounded-lg"
             >
               {skills[selectedCategory].map((skill) => (
                 <SkillTag
@@ -185,20 +186,20 @@ export const SkillManagement: React.FC<SkillManagementProps> = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="p-4 text-center text-gray-500 bg-gray-50 rounded-lg"
+              className="p-3 sm:p-4 text-center text-gray-500 bg-gray-50 rounded-lg"
             >
-              <p className="text-sm">No {categoryLabels[selectedCategory].toLowerCase()} added yet</p>
-              <p className="text-xs mt-1">Start typing and hit Enter or click Add</p>
+              <p className="text-xs sm:text-sm">No {categoryLabels[selectedCategory].toLowerCase()} added yet</p>
+              <p className="text-xs mt-1 text-gray-400">Start typing and hit Enter or click Add</p>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
 
-      {/* Quick Add Suggestions */}
+      {/* Quick Add Suggestions - Responsive Grid */}
       {skills[selectedCategory].length === 0 && (
-        <div className="bg-gray-50 rounded-lg p-3 space-y-2">
+        <div className="bg-gray-50 rounded-lg p-2 sm:p-3 space-y-2">
           <p className="text-xs font-medium text-gray-600">Quick suggestions:</p>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1 sm:gap-2">
             {selectedCategory === 'technical' &&
               ['JavaScript', 'React', 'TypeScript', 'Node.js', 'Python'].map((skill) => (
                 <button
